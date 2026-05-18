@@ -1,11 +1,14 @@
 -- CreateEnum
 CREATE TYPE "Role" AS ENUM ('ADMIN', 'USER');
 
+-- CreateEnum
+CREATE TYPE "AuthProvider" AS ENUM ('LOCAL', 'GOOGLE');
+
 -- CreateTable
 CREATE TABLE "users" (
     "id" TEXT NOT NULL,
     "email" TEXT NOT NULL,
-    "password" TEXT NOT NULL,
+    "password" TEXT,
     "firstName" TEXT NOT NULL,
     "lastName" TEXT NOT NULL,
     "role" "Role" NOT NULL DEFAULT 'USER',
@@ -15,6 +18,8 @@ CREATE TABLE "users" (
     "resetPasswordExpires" TIMESTAMP(3),
     "isActive" BOOLEAN NOT NULL DEFAULT true,
     "deletedAt" TIMESTAMP(3),
+    "googleId" TEXT,
+    "provider" "AuthProvider" NOT NULL DEFAULT 'LOCAL',
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
@@ -42,6 +47,9 @@ CREATE UNIQUE INDEX "users_emailVerificationToken_key" ON "users"("emailVerifica
 CREATE UNIQUE INDEX "users_resetPasswordToken_key" ON "users"("resetPasswordToken");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "users_googleId_key" ON "users"("googleId");
+
+-- CreateIndex
 CREATE INDEX "users_email_idx" ON "users"("email");
 
 -- CreateIndex
@@ -52,6 +60,9 @@ CREATE INDEX "users_resetPasswordToken_idx" ON "users"("resetPasswordToken");
 
 -- CreateIndex
 CREATE INDEX "users_deletedAt_idx" ON "users"("deletedAt");
+
+-- CreateIndex
+CREATE INDEX "users_googleId_idx" ON "users"("googleId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "refresh_tokens_token_key" ON "refresh_tokens"("token");

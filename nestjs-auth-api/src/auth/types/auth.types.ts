@@ -141,3 +141,19 @@ export interface RefreshTokenRecord {
     isActive: boolean;
   };
 }
+
+/**
+ * Google OAuth user profile
+ */
+export interface GoogleProfile {
+  googleId: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  accessToken: string;
+}
+
+/**
+ * Google login response (same as LoginResponse)
+ */
+export interface GoogleLoginResponse extends LoginResponse {}

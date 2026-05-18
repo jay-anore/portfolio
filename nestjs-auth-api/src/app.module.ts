@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -7,6 +7,7 @@ import { PrismaService } from './prisma/prisma.service';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { MailModule } from './mail/mail.module';
+import { RedisModule } from './redis/redis.module';
 import configuration from './config/configuration';
 
 @Module({
@@ -16,12 +17,23 @@ import configuration from './config/configuration';
       load: [configuration],
       envFilePath: '.env',
     }),
-    ThrottlerModule.forRoot([
-      {
-        ttl: 60000,
-        limit: 10,
+    RedisModule,
+    ThrottlerModule.forRootAsync({
+      imports: [ConfigModule],
+      useFactory: async (configService: ConfigService) => {
+        // Note: Using in-memory storage for now
+        // For distributed systems, implement custom Redis storage
+        return {
+          throttlers: [
+            {
+              ttl: (configService.get<number>('throttle.ttl') || 60) * 1000,
+              limit: configService.get<number>('throttle.limit') || 10,
+            },
+          ],
+        };
       },
-    ]),
+      inject: [ConfigService],
+    }),
     AuthModule,
     UsersModule,
     MailModule,

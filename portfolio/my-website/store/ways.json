@@ -1,0 +1,32 @@
+[
+  {
+    "icon": "🎨",
+    "tag": "Design",
+    "title": "Web Design",
+    "description": "Modern, user-focused website designs that combine aesthetics and usability—crafted to elevate your brand and create engaging digital experiences."
+  },
+  {
+    "icon": "🌐",
+    "tag": "Web Apps",
+    "title": "Full-Stack Web Development",
+    "description": "End-to-end development of fast, scalable web applications using modern technologies, with a strong focus on performance, security, and clean architecture."
+  },
+  {
+    "icon": "📱",
+    "tag": "Mobile",
+    "title": "Mobile App Development",
+    "description": "Development of responsive and high-performance mobile applications, delivering smooth user experiences across both Android and iOS platforms."
+  },
+  {
+    "icon": "🔧",
+    "tag": "Backend",
+    "title": "Backend & API Development",
+    "description": "Design and implementation of robust backend systems and APIs, built for scalability, reliability, and efficient data handling."
+  },
+  {
+    "icon": "🚀",
+    "tag": "SEO",
+    "title": "SEO Optimization",
+    "description": "Optimization strategies to improve search engine visibility, increase organic traffic, and enhance overall website performance."
+  }
+]

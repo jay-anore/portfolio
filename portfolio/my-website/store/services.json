@@ -1,0 +1,38 @@
+[
+  {
+    "id": "web-dev",
+    "icon": "⚡",
+    "title": "Web Development",
+    "description": "Modern, responsive websites and apps using React, Next.js, and TypeScript with pixel-perfect design. Business websites, portfolios, landing pages, and full web platforms built to scale."
+  },
+  {
+    "id": "backend-dev",
+    "icon": "🔧",
+    "title": "Backend Development",
+    "description": "Scalable server-side solutions using C# .NET, Node.js (NestJS), Supabase, and Sanity. REST APIs, auth systems, admin panels, content management, and dashboards."
+  },
+  {
+    "id": "mobile-dev",
+    "icon": "📱",
+    "title": "Mobile Development",
+    "description": "Cross-platform iOS & Android apps using React Native or Flutter. Native-quality performance and UX, deployed to both app stores from a single codebase."
+  },
+  {
+    "id": "ai-dev",
+    "icon": "🤖",
+    "title": "AI-Assisted Development",
+    "description": "Leveraging AI coding tools like Claude Code, Cursor, and Codex with proper planning to accelerate delivery — without sacrificing code quality or architecture decisions."
+  },
+  {
+    "id": "db-api",
+    "icon": "🗄️",
+    "title": "Database & API Design",
+    "description": "Scalable database architecture with SQL Server, Prisma, and Supabase. Clean REST API design, Swagger documentation, and Postman-tested integrations."
+  },
+  {
+    "id": "ui-design",
+    "icon": "🎨",
+    "title": "UI Design & Prototyping",
+    "description": "User-centered Figma designs translated into pixel-perfect code. From wireframes to polished design systems ready for seamless development handoff."
+  }
+]
